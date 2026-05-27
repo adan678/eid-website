@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eid ul Adha Mubarak</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#1a0f0a,#3b1f14,#6b3d2e,#b47b52);
+    position:relative;
+}
+
+/* Fireworks Canvas */
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:0;
+}
+
+/* Glow Background */
+body::before{
+    content:'';
+    position:absolute;
+    width:700px;
+    height:700px;
+    background:radial-gradient(circle,#ffcf9d55,transparent 70%);
+    animation:moveGlow 8s infinite alternate;
+}
+
+@keyframes moveGlow{
+    from{ transform:translate(-100px,-50px); }
+    to{ transform:translate(120px,80px); }
+}
+
+/* Hearts */
+.heart{
+    position:absolute;
+    color:#ffb3c6;
+    font-size:20px;
+    animation:floatHeart linear infinite;
+    opacity:0.8;
+    z-index:1;
+}
+
+@keyframes floatHeart{
+    0%{ transform:translateY(100vh) scale(0.5); opacity:0; }
+    50%{ opacity:1; }
+    100%{ transform:translateY(-120px) scale(1.2); opacity:0; }
+}
+
+/* Main Box */
+.container{
+    position:relative;
+    z-index:2;
+    width:85%;
+    max-width:750px;
+    padding:45px;
+    text-align:center;
+    border-radius:30px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(15px);
+    box-shadow:0 0 30px rgba(255,255,255,0.15);
+    animation:floatBox 5s ease-in-out infinite;
+}
+
+@keyframes floatBox{
+    0%,100%{ transform:translateY(0px); }
+    50%{ transform:translateY(-12px); }
+}
+
+h1{
+    font-size:65px;
+    color:#ffe7c2;
+    text-shadow:0 0 20px #ffb870;
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{ text-shadow:0 0 10px #ffcf9d; }
+    to{ text-shadow:0 0 30px #ff9f68; }
+}
+
+h2{
+    margin-top:10px;
+    font-size:26px;
+    color:#ffd8a8;
+}
+
+/* Urdu */
+.urdu{
+    margin-top:15px;
+    color:#fff4e6;
+    font-size:18px;
+    line-height:1.8;
+}
+
+.goat{
+    font-size:55px;
+    margin-top:20px;
+    animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-12px); }
+}
+
+/* Buttons */
+button{
+    margin-top:20px;
+    padding:14px 30px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(45deg,#ffb870,#ff7b54);
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+    font-weight:bold;
+    box-shadow:0 0 20px #ff9f68;
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- FIREWORK CANVAS -->
+<canvas id="fireworks"></canvas>
+
+<!-- EID MUSIC -->
+<audio id="eidMusic" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-sunny.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+    <h1>Eid ul Adha</h1>
+    <h2>Second Day Celebration ✨</h2>
+
+    <div class="urdu">
+        عید الاضحیٰ خوشیوں اور محبتوں کا پیغام ہے۔ <br>
+        اللہ آپ کی زندگی میں برکتیں عطا فرمائے۔ <br>
+        یہ قربانی ہمیں صبر اور اخلاص سکھاتی ہے۔ <br>
+        آپ سب کو دل سے عید مبارک 🌙
+    </div>
+
+    <div class="goat">🐐</div>
+
+    <button onclick="startEverything()">🎆 Start Celebration</button>
+
+</div>
+
+<script>
+
+/* HEARTS */
+for(let i=0;i<35;i++){
+    let h=document.createElement("div");
+    h.classList.add("heart");
+    h.innerHTML="❤";
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDuration=(Math.random()*5+5)+"s";
+    document.body.appendChild(h);
+}
+
+/* MUSIC START */
+function startEverything(){
+    document.getElementById("eidMusic").play();
+    alert("🌙 Eid Mubarak! Enjoy the Celebration 🎆");
+}
+
+/* FIREWORKS */
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particles=[];
+
+function Particle(x,y){
+    this.x=x;
+    this.y=y;
+    this.radius=2;
+    this.color=`hsl(${Math.random()*360},100%,60%)`;
+    this.velocityX=(Math.random()-0.5)*6;
+    this.velocityY=(Math.random()-0.5)*6;
+    this.alpha=1;
+}
+
+function createFirework(){
+    let x=Math.random()*canvas.width;
+    let y=Math.random()*canvas.height/2;
+
+    for(let i=0;i<40;i++){
+        particles.push(new Particle(x,y));
+    }
+}
+
+function animate(){
+    ctx.fillStyle="rgba(0,0,0,0.2)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    particles.forEach((p,index)=>{
+        p.x+=p.velocityX;
+        p.y+=p.velocityY;
+        p.alpha-=0.01;
+
+        ctx.globalAlpha=p.alpha;
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);
+        ctx.fillStyle=p.color;
+        ctx.fill();
+
+        if(p.alpha<=0){
+            particles.splice(index,1);
+        }
+    });
+
+    ctx.globalAlpha=1;
+    requestAnimationFrame(animate);
+}
+
+setInterval(createFirework,800);
+animate();
+
+</script>
+
+</body>
+</html>
